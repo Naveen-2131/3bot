@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Trading Bot Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🤖 Unified Trading Bot</h1>
+            <p class="subtitle">Multi-Strategy Automated Trading System</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button id="startBtn" class="btn btn-start">
+                <span class="btn-icon">▶</span> START ALL BOTS
+            </button>
+            <button id="stopBtn" class="btn btn-stop" disabled>
+                <span class="btn-icon">⏹</span> STOP ALL BOTS
+            </button>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Offline</span>
+            </div>
+        </div>
+
+        <!-- Statistics Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Trades</div>
+                <div class="stat-value" id="totalTrades">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Session Profit</div>
+                <div class="stat-value profit" id="sessionProfit">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Win Rate</div>
+                <div class="stat-value" id="winRate">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Balance</div>
+                <div class="stat-value" id="balance">$100.00</div>
+            </div>
+        </div>
+
+        <!-- Bot Status Cards -->
+        <div class="bots-container">
+            <!-- Bot 1 -->
+            <div class="bot-card" id="bot1">
+                <div class="bot-header">
+                    <h3>Bot 1 - 3x Pattern</h3>
+                    <span class="bot-badge">DIGITDIFF</span>
+                </div>
+                <div class="bot-stats">
+                    <div class="bot-stat">
+                        <span class="label">Stake:</span>
+                        <span class="value">$0.35</span>
+                    </div>
+                    <div class="bot-stat">
+                        <span class="label">Trades:</span>
+                        <span class="value" id="bot1Trades">0</span>
+                    </div>
+                    <div class="bot-stat">
+                        <span class="label">Profit:</span>
+                        <span class="value profit" id="bot1Profit">$0.00</span>
+                    </div>
+                    <div class="bot-stat">
+                        <span class="label">Status:</span>
+                        <span class="value" id="bot1Status">Idle</span>
+                    </div>
+                </div>
+                <div class="bot-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="bot1Progress"></div>
+                    </div>
+                    <span class="progress-text" id="bot1ProgressText">Waiting for pattern...</span>
+                </div>
+            </div>
+
+            <!-- Bot 2 -->
+            <div class="bot-card" id="bot2">
+                <div class="bot-header">
+                    <h3>Bot 2 - 4x Pattern</h3>
+                    <span class="bot-badge">DIGITDIFF</span>
+                </div>
+                <div class="bot-stats">
+                    <div class="bot-stat">
+                        <span class="label">Stake:</span>
+                        <span class="value">$3.70</span>
+                    </div>
+                    <div class="bot-stat">
+                        <span class="label">Trades:</span>
+                        <span class="value" id="bot2Trades">0</span>
+                    </div>
+                    <div class="bot-stat">
+                        <span class="label">Profit:</span>
+                        <span class="value profit" id="bot2Profit">$0.00</span>
+                    </div>
+                    <div class="bot-stat">
+                        <span class="label">Status:</span>
+                        <span class="value" id="bot2Status">Idle</span>
+                    </div>
+                </div>
+                <div class="bot-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="bot2Progress"></div>
+                    </div>
+                    <span class="progress-text" id="bot2ProgressText">Waiting for pattern...</span>
+                </div>
+            </div>
+
+            <!-- Bot 3 -->
+            <div class="bot-card" id="bot3">
+                <div class="bot-header">
+                    <h3>Bot 3 - 5x OddEven</h3>
+                    <span class="bot-badge">ODD/EVEN</span>
+                </div>
+                <div class="bot-stats">
+                    <div class="bot-stat">
+                        <span class="label">Stake:</span>
+                        <span class="value">$4.27</span>
+                    </div>
+                    <div class="bot-stat">
+                        <span class="label">Trades:</span>
+                        <span class="value" id="bot3Trades">0</span>
+                    </div>
+                    <div class="bot-stat">
+                        <span class="label">Profit:</span>
+                        <span class="value profit" id="bot3Profit">$0.00</span>
+                    </div>
+                    <div class="bot-stat">
+                        <span class="label">Status:</span>
+                        <span class="value" id="bot3Status">Idle</span>
+                    </div>
+                </div>
+                <div class="bot-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="bot3Progress"></div>
+                    </div>
+                    <span class="progress-text" id="bot3ProgressText">Waiting for pattern...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="activity-section">
+            <h2>📊 Live Activity Log</h2>
+            <div class="log-container" id="logContainer">
+                <div class="log-entry info">
+                    <span class="log-time">--:--:--</span>
+                    <span class="log-message">System ready. Click START to begin trading.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
